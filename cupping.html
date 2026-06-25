@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cupping · 咖啡品鉴日志</title>
+<style>
+/* ========== Theme: 暖棕原木 (A) ========== */
+:root,
+[data-theme="warm"] {
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-round: 20px;
+  --primary: #A0522D;
+  --primary-hover: #8B4513;
+  --primary-light: #FDF0E8;
+  --primary-bg: #FFF8F0;
+  --primary-shadow: rgba(160,82,45,.12);
+  --text: #333;
+  --text-secondary: #888;
+  --text-muted: #BBB;
+  --border: #E8E0D8;
+  --border-light: #F0ECE8;
+  --bg: #F5F2EE;
+  --bg-hover: #F8F5F0;
+  --white: #FFFDF9;
+  --shadow: 0 2px 12px rgba(0,0,0,.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.1);
+  --rate-high: #C0392B;
+  --rate-good: #E67E22;
+  --rate-ok: #27AE60;
+  --rate-low: #95A5A6;
+  --overlay: rgba(0,0,0,.4);
+  --green-bg: #E8F5E9;
+  --green-text: #2E7D32;
+  --green-border: #66BB6A;
+  --orange-bg: #FFF3E0;
+  --orange-text: #E65100;
+  --brown-bg: #EFEBE9;
+  --brown-text: #4E342E;
+  --red-bg: #FDEDEC;
+  --red-text: #C0392B;
+  --yellow-bg: #FEF9E7;
+  --yellow-text: #D68910;
+}
+
+/* ========== Theme: 暗夜质感 (C) ========== */
+[data-theme="dark"] {
+  --primary: #d4a574;
+  --primary-hover: #c49464;
+  --primary-light: #3a3528;
+  --primary-bg: #2a2a2a;
+  --primary-shadow: rgba(212,165,116,.15);
+  --text: #e8d5b7;
+  --text-secondary: #999;
+  --text-muted: #555;
+  --border: #3a3a3a;
+  --border-light: #2e2e2e;
+  --bg: #1a1a1a;
+  --bg-hover: #242424;
+  --white: #222;
+  --shadow: 0 2px 12px rgba(0,0,0,.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.5);
+  --rate-high: #e74c3c;
+  --rate-good: #e67e22;
+  --rate-ok: #27ae60;
+  --rate-low: #555;
+  --overlay: rgba(0,0,0,.65);
+  --green-bg: #1a3a1a;
+  --green-text: #5aab5a;
+  --green-border: #3a7a3a;
+  --orange-bg: #3a2a1a;
+  --orange-text: #d4a574;
+  --brown-bg: #2a2a2a;
+  --brown-text: #a09080;
+  --red-bg: #3a1a1a;
+  --red-text: #e74c3c;
+  --yellow-bg: #3a3a1a;
+  --yellow-text: #f0c040;
+}
+
+/* ========== Theme: 活泼轻松 (E) ========== */
+[data-theme="playful"] {
+  --primary: #c94f2b;
+  --primary-hover: #b04020;
+  --primary-light: #fff0e8;
+  --primary-bg: #fff5f0;
+  --primary-shadow: rgba(201,79,43,.12);
+  --text: #444;
+  --text-secondary: #b08870;
+  --text-muted: #d4b0a0;
+  --border: #ffd4bc;
+  --border-light: #ffe8dc;
+  --bg: #fff5f0;
+  --bg-hover: #fff0e8;
+  --white: #fff;
+  --shadow: 0 2px 12px rgba(201,79,43,.08);
+  --shadow-lg: 0 8px 32px rgba(201,79,43,.12);
+  --rate-high: #C0392B;
+  --rate-good: #E67E22;
+  --rate-ok: #27AE60;
+  --rate-low: #D4A090;
+  --overlay: rgba(180,60,30,.2);
+  --green-bg: #E8F5E9;
+  --green-text: #2E7D32;
+  --green-border: #66BB6A;
+  --orange-bg: #FFF3E0;
+  --orange-text: #E65100;
+  --brown-bg: #f5eee8;
+  --brown-text: #8b6b5a;
+  --red-bg: #FDEDEC;
+  --red-text: #C0392B;
+  --yellow-bg: #FEF9E7;
+  --yellow-text: #D68910;
+}
+
+/* ========== Theme: 自然草木 (F) ========== */
+[data-theme="nature"] {
+  --primary: #4a7a2a;
+  --primary-hover: #3a6a1a;
+  --primary-light: #eaf0e4;
+  --primary-bg: #f4f7f2;
+  --primary-shadow: rgba(74,122,42,.12);
+  --text: #2d5016;
+  --text-secondary: #7a9a6a;
+  --text-muted: #aac09a;
+  --border: #dde8d4;
+  --border-light: #e8f0e0;
+  --bg: #f4f7f2;
+  --bg-hover: #eaf0e4;
+  --white: #fbfdf9;
+  --shadow: 0 2px 12px rgba(74,122,42,.06);
+  --shadow-lg: 0 8px 32px rgba(74,122,42,.1);
+  --rate-high: #C0392B;
+  --rate-good: #E67E22;
+  --rate-ok: #27AE60;
+  --rate-low: #8ab07a;
+  --overlay: rgba(45,80,22,.25);
+  --green-bg: #ddecd4;
+  --green-text: #2a5a1a;
+  --green-border: #8ab07a;
+  --orange-bg: #f5efe4;
+  --orange-text: #b05a2a;
+  --brown-bg: #ede8e0;
+  --brown-text: #5a4a3a;
+  --red-bg: #f5e8e8;
+  --red-text: #C0392B;
+  --yellow-bg: #f5f0e0;
+  --yellow-text: #a08020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+  min-height: 100vh; transition: background .3s, color .3s;
+}
+input,button,select,textarea { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; border: none; background: none; color: inherit; }
+a { color: var(--primary); text-decoration: none; }
+ul { list-style: none; }
+svg { display: block; }
+.hidden { display: none !important; }
+
+/* Topbar */
+#topbar {
+  height: 56px; background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 20px; gap: 12px;
+  position: sticky; top: 0; z-index: 100;
+  transition: background .3s, border-color .3s;
+}
+.logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 18px; font-weight: 700; color: var(--primary); transition: color .3s; }
+.logo-icon { font-size: 22px; }
+.search-box { position: relative; flex: 1; max-width: 360px; }
+.search-box input {
+  width: 100%; height: 36px; padding: 0 14px 0 36px;
+  border: 1px solid var(--border); border-radius: var(--radius-round); background: var(--bg);
+  font-size: 14px; outline: none; transition: all .2s; color: var(--text);
+}
+.search-box input:focus { border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 3px var(--primary-shadow); }
+.search-box .search-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; color: var(--text-muted); pointer-events: none;
+}
+.search-box .search-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; color: var(--text-secondary); padding: 4px;
+}
+.topbar-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.topbar-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; transition: all .15s; color: var(--text-secondary);
+}
+.topbar-btn:hover { background: var(--bg); color: var(--text); }
+.topbar-btn.active { background: var(--primary-light); color: var(--primary); }
+.btn-add {
+  height: 36px; padding: 0 16px; border-radius: var(--radius-round);
+  background: var(--primary); color: var(--white); font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 4px; transition: background .15s;
+}
+.btn-add:hover { background: var(--primary-hover); }
+
+/* Theme Switcher */
+.theme-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; transition: all .15s; color: var(--text-secondary); position: relative;
+}
+.theme-btn:hover { background: var(--bg); color: var(--text); }
+.theme-popover {
+  position: absolute; top: 44px; right: 0; background: var(--white);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); padding: 8px; z-index: 200;
+  display: none; flex-direction: column; gap: 4px; min-width: 180px;
+}
+.theme-popover.open { display: flex; }
+.theme-option {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: background .1s;
+  font-size: 13px; color: var(--text); white-space: nowrap;
+}
+.theme-option:hover { background: var(--bg); }
+.theme-option.active { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+.theme-swatch {
+  width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+/* Tabs */
+#tabBar {
+  display: flex; background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 0 20px; gap: 0;
+  transition: background .3s, border-color .3s;
+}
+.tab {
+  padding: 12px 20px; font-size: 14px; font-weight: 500; color: var(--text-secondary);
+  cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.tab-count {
+  font-size: 12px; background: var(--border-light); padding: 0 8px; border-radius: 10px;
+  line-height: 20px; font-weight: 400;
+}
+.tab.active .tab-count { background: var(--primary-light); color: var(--primary); }
+
+/* Filter bar */
+#filterBar {
+  display: flex; align-items: center; gap: 8px; padding: 10px 20px;
+  background: var(--white); border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap; transition: background .3s;
+}
+.filter-pill {
+  padding: 4px 14px; border-radius: var(--radius-round); font-size: 12px; font-weight: 500;
+  cursor: pointer; transition: all .15s; border: 1px solid var(--border);
+  color: var(--text-secondary); background: transparent;
+  white-space: nowrap;
+}
+.filter-pill:hover { border-color: var(--text-muted); color: var(--text); }
+.filter-pill.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+.filter-pill.active-buy { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+.filter-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.filter-group + .filter-group { margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--border); }
+.filter-label { font-size: 12px; color: var(--text-muted); margin-right: 2px; }
+.sort-select {
+  padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-round);
+  font-size: 12px; color: var(--text-secondary); background: transparent;
+  outline: none; cursor: pointer;
+}
+
+/* Content */
+#content { max-width: 1200px; margin: 0 auto; padding: 0; }
+
+/* Bean Grid */
+#beanGrid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px; padding: 20px;
+}
+.empty-state {
+  grid-column: 1 / -1; text-align: center; padding: 80px 20px; color: var(--text-secondary);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+.empty-state h3 { font-size: 18px; color: var(--text); margin-bottom: 8px; }
+.empty-state p { font-size: 14px; max-width: 360px; margin: 0 auto; line-height: 1.7; }
+
+/* Bean Card */
+.bean-card {
+  background: var(--white); border-radius: var(--radius); border: 1px solid var(--border);
+  padding: 16px; cursor: pointer; transition: all .2s; position: relative;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.bean-card:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-1px); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-name { font-size: 16px; font-weight: 700; line-height: 1.3; flex: 1; }
+.card-rating {
+  font-size: 20px; font-weight: 700; flex-shrink: 0; line-height: 1;
+}
+.card-rating.high { color: var(--rate-high); }
+.card-rating.good { color: var(--rate-good); }
+.card-rating.ok { color: var(--rate-ok); }
+.card-rating.low { color: var(--rate-low); }
+.card-roaster { font-size: 13px; color: var(--text-secondary); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: var(--radius-sm);
+  background: var(--border-light); color: var(--text-secondary);
+}
+.card-tag.roast-l { background: var(--green-bg); color: var(--green-text); }
+.card-tag.roast-m { background: var(--orange-bg); color: var(--orange-text); }
+.card-tag.roast-d { background: var(--brown-bg); color: var(--brown-text); }
+.card-tag.buy { background: var(--green-bg); color: var(--green-text); }
+.card-tag.maybe { background: var(--yellow-bg); color: var(--yellow-text); }
+.card-tag.no { background: var(--red-bg); color: var(--red-text); }
+.card-flavors { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-flavor {
+  font-size: 11px; padding: 2px 8px; border-radius: var(--radius-sm);
+  background: var(--primary-light); color: var(--primary);
+}
+.card-actions { display: flex; gap: 4px; position: absolute; top: 8px; right: 8px; opacity: 0; transition: opacity .15s; }
+.bean-card:hover .card-actions { opacity: 1; }
+.card-action-btn {
+  width: 28px; height: 28px; border-radius: 50%; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--white); border: 1px solid var(--border); color: var(--text-secondary);
+  transition: all .15s;
+}
+.card-action-btn:hover { background: var(--bg); }
+.card-action-btn.danger:hover { color: var(--rate-high); border-color: var(--rate-high); }
+.card-meta { display: flex; gap: 8px; font-size: 12px; color: var(--text-muted); margin-top: auto; }
+
+/* Stats View */
+#statsView { padding: 20px; max-width: 800px; margin: 0 auto; }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--white); border-radius: var(--radius); border: 1px solid var(--border);
+  padding: 16px; text-align: center; transition: background .3s, border-color .3s;
+}
+.stat-number { font-size: 28px; font-weight: 700; color: var(--primary); }
+.stat-label { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.stat-section { margin-bottom: 24px; }
+.stat-section h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+.stat-chart { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); padding: 16px; }
+.chart-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.chart-bar-label { font-size: 13px; min-width: 100px; flex-shrink: 0; color: var(--text); }
+.chart-bar-track { flex: 1; height: 20px; background: var(--border-light); border-radius: 10px; overflow: hidden; }
+.chart-bar-fill { height: 100%; border-radius: 10px; background: var(--primary); transition: width .5s ease; }
+.chart-bar-fill.rate-1 { background: var(--rate-low); }
+.chart-bar-fill.rate-2 { background: var(--rate-ok); }
+.chart-bar-fill.rate-3 { background: var(--rate-good); }
+.chart-bar-fill.rate-4 { background: var(--rate-high); }
+.chart-bar-count { font-size: 12px; color: var(--text-secondary); min-width: 30px; text-align: right; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: var(--overlay); z-index: 200;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 40px 16px; overflow-y: auto;
+}
+.modal {
+  background: var(--white); border-radius: 12px; width: 100%; max-width: 560px;
+  box-shadow: var(--shadow-lg); margin: auto;
+  max-height: calc(100vh - 80px); overflow-y: auto;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--white); z-index: 1;
+}
+.modal-title { font-size: 18px; font-weight: 700; }
+.modal-close {
+  width: 32px; height: 32px; border-radius: 50%; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; color: var(--text-secondary);
+  transition: all .15s;
+}
+.modal-close:hover { background: var(--bg); color: var(--text); }
+.modal-body { padding: 20px; }
+.modal-footer {
+  display: flex; gap: 8px; justify-content: flex-end;
+  padding: 12px 20px; border-top: 1px solid var(--border);
+  position: sticky; bottom: 0; background: var(--white);
+}
+
+/* Form */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+.form-label .required { color: var(--rate-high); margin-left: 2px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 14px; outline: none; transition: all .15s; background: var(--white); color: var(--text);
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-shadow);
+}
+.form-textarea { min-height: 80px; resize: vertical; }
+.form-hint { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.form-tag-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.form-tag {
+  padding: 4px 12px; border-radius: var(--radius-round); font-size: 12px;
+  border: 1px solid var(--border); cursor: pointer; transition: all .12s;
+  background: transparent; color: var(--text-secondary);
+}
+.form-tag:hover { border-color: var(--text-muted); }
+.form-tag.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary); font-weight: 500; }
+.form-tag-input {
+  flex: 1; min-width: 100px; padding: 4px 8px; border: 1px solid var(--border);
+  border-radius: var(--radius-round); font-size: 12px; outline: none;
+  transition: border-color .15s;
+}
+.form-tag-input:focus { border-color: var(--primary); }
+.tag-mgr-btn {
+  font-size: 12px; color: var(--text-secondary); padding: 2px 8px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all .12s;
+  border: 1px solid var(--border); background: transparent;
+}
+.tag-mgr-btn:hover { border-color: var(--primary); color: var(--primary); }
+.tag-remove {
+  margin-left: 4px; font-size: 10px; line-height: 1; opacity: .6; padding: 0 2px;
+  vertical-align: middle; color: var(--text-secondary); transition: opacity .12s;
+}
+.tag-remove:hover { opacity: 1; color: var(--rate-high); }
+.tag-suggestions {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 10;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow);
+  max-height: 160px; overflow-y: auto; margin-top: 2px;
+}
+.tag-suggestion {
+  padding: 6px 12px; font-size: 13px; cursor: pointer; transition: background .1s;
+  color: var(--text);
+}
+.tag-suggestion:hover { background: var(--bg-hover); }
+.card-notes {
+  font-size: 12px; color: var(--text-secondary); line-height: 1.4;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.bean-card.dragging { opacity: .4; }
+.bean-card.drag-over { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-shadow); }
+.form-buy-group { display: flex; gap: 8px; }
+.form-buy-opt {
+  flex: 1; padding: 8px; text-align: center; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; transition: all .15s;
+}
+.form-buy-opt:hover { border-color: var(--text-muted); }
+.form-buy-opt.selected-yes { border-color: var(--green-border); background: var(--green-bg); color: var(--green-text); font-weight: 600; }
+.form-buy-opt.selected-no { border-color: var(--rate-high); background: var(--red-bg); color: var(--red-text); font-weight: 600; }
+.form-buy-opt.selected-maybe { border-color: var(--yellow-text); background: var(--yellow-bg); color: var(--yellow-text); font-weight: 600; }
+.btn {
+  height: 36px; padding: 0 20px; border-radius: var(--radius-round); font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px; transition: all .15s;
+}
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-ghost { color: var(--text-secondary); }
+.btn-ghost:hover { background: var(--bg); color: var(--text); }
+.btn-danger { color: var(--rate-high); }
+.btn-danger:hover { background: var(--red-bg); }
+
+/* Detail Modal */
+.detail-section { margin-bottom: 16px; }
+.detail-section:last-child { margin-bottom: 0; }
+.detail-section h4 { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.detail-row { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.detail-item { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+.detail-item .label { color: var(--text-secondary); }
+.detail-item .value { font-weight: 500; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.detail-tag {
+  font-size: 12px; padding: 2px 10px; border-radius: var(--radius-sm);
+  background: var(--primary-light); color: var(--primary);
+}
+.detail-rating {
+  font-size: 36px; font-weight: 700; line-height: 1;
+}
+.detail-rating.high { color: var(--rate-high); }
+.detail-rating.good { color: var(--rate-good); }
+.detail-rating.ok { color: var(--rate-ok); }
+.detail-rating.low { color: var(--rate-low); }
+.detail-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 16px;
+}
+.detail-name { font-size: 22px; font-weight: 700; }
+.detail-roaster { font-size: 15px; color: var(--text-secondary); margin-top: 2px; }
+.detail-flavor-text { font-size: 14px; line-height: 1.7; color: var(--text); white-space: pre-wrap; }
+.detail-notes { font-size: 14px; line-height: 1.7; color: var(--text-secondary); white-space: pre-wrap; }
+.detail-buy-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px;
+  border-radius: var(--radius-round); font-size: 13px; font-weight: 500;
+}
+.detail-buy-badge.yes { background: var(--green-bg); color: var(--green-text); }
+.detail-buy-badge.no { background: var(--red-bg); color: var(--red-text); }
+.detail-buy-badge.maybe { background: var(--yellow-bg); color: var(--yellow-text); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: var(--white); padding: 10px 24px;
+  border-radius: var(--radius-round); font-size: 14px;
+  box-shadow: var(--shadow-lg); z-index: 300;
+  animation: toastIn .3s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+/* Responsive */
+@media (max-width: 640px) {
+  #topbar { padding: 0 12px; }
+  .search-box { max-width: none; }
+  #beanGrid { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .modal { border-radius: 12px 12px 0 0; max-height: 90vh; }
+  #filterBar { padding: 8px 12px; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .filter-group { flex-shrink: 0; }
+  #statsView { padding: 12px; }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  .tab { padding: 12px 14px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="logo"><span class="logo-icon">☕</span>Cupping</div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="搜索豆子、烘焙商、产地…" autocomplete="off">
+    <button class="search-clear hidden" id="searchClear">✕</button>
+  </div>
+  <div class="topbar-actions">
+    <div style="position:relative">
+      <button class="topbar-btn" id="backupBtn" title="备份/恢复">💾</button>
+      <div class="theme-popover" id="backupPopover" style="right:auto;left:0">
+        <div class="theme-option" id="exportBtn">📥 导出备份</div>
+        <div class="theme-option" id="importBtn">📤 导入备份</div>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+      </div>
+    </div>
+    <button class="topbar-btn" id="statsBtn" title="统计">📊</button>
+    <div style="position:relative">
+      <button class="theme-btn" id="themeBtn" title="切换主题">🎨</button>
+      <div class="theme-popover" id="themePopover">
+        <div class="theme-option active" data-theme="warm">
+          <span class="theme-swatch" style="background:#A0522D"></span>
+          暖棕原木
+        </div>
+        <div class="theme-option" data-theme="dark">
+          <span class="theme-swatch" style="background:#1a1a1a;border-color:#555"></span>
+          暗夜质感
+        </div>
+        <div class="theme-option" data-theme="playful">
+          <span class="theme-swatch" style="background:#c94f2b"></span>
+          活泼轻松
+        </div>
+        <div class="theme-option" data-theme="nature">
+          <span class="theme-swatch" style="background:#4a7a2a"></span>
+          自然草木
+        </div>
+      </div>
+    </div>
+    <button class="btn-add" id="addBtn">＋ 记录</button>
+  </div>
+</div>
+
+<div id="tabBar">
+  <div class="tab active" data-tab="library">豆库 <span class="tab-count" id="totalCount">0</span></div>
+  <div class="tab" data-tab="stats">统计</div>
+  <div class="tab" data-tab="trash">回收站 <span class="tab-count" id="trashCount">0</span></div>
+</div>
+
+<div id="filterBar">
+  <div class="filter-group">
+    <button class="filter-pill" data-filter="roast" data-value="">全部烘焙度</button>
+    <button class="filter-pill" data-filter="roast" data-value="浅度">浅度</button>
+    <button class="filter-pill" data-filter="roast" data-value="中浅">中浅</button>
+    <button class="filter-pill" data-filter="roast" data-value="中度">中度</button>
+    <button class="filter-pill" data-filter="roast" data-value="中深">中深</button>
+    <button class="filter-pill" data-filter="roast" data-value="深度">深度</button>
+  </div>
+  <div class="filter-group">
+    <button class="filter-pill" data-filter="buy" data-value="">全部</button>
+    <button class="filter-pill" data-filter="buy" data-value="yes">会回购</button>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">排序</span>
+    <select class="sort-select" id="sortSelect">
+	      <option value="custom">自定义顺序</option>      <option value="newest">最新添加</option>
+      <option value="oldest">最早添加</option>
+      <option value="rating-desc">评分最高</option>
+      <option value="rating-asc">评分最低</option>
+      <option value="price-desc">价格最高</option>
+      <option value="price-asc">价格最低</option>
+    </select>
+  </div>
+</div>
+
+<div id="content">
+  <div id="beanGrid"></div>
+  <div id="statsView" class="hidden"></div>
+  <div id="trashView" class="hidden"></div>
+</div>
+
+<!-- Modal container -->
+<div id="modalContainer"></div>
+
+<!-- Toast container -->
+<div id="toastContainer"></div>
+
+<script>
+// ========== Seed Data (from 咖啡品鉴.xlsx) ==========
+const SEED_VERSION = 2;
+const SEED_BEANS = [
+  {"id": "18bcfe56800", "name": "瑰夏", "roaster": "大小咖啡", "origin": "埃塞俄比亚", "region": "古伎", "processing": "日晒", "roastLevel": "", "flavorTags": ["火龙果", "草莓", "菠萝", "橘子糖"], "flavorNotes": "【官方描述】火龙果，草莓，菠萝，橘子糖\n【我的感受】只记得有苦味", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "随缘，看品质", "createdAt": 1700000000000},
+  {"id": "18bcfe56801", "name": "肯尼亚-小红莓AB", "roaster": "大小咖啡", "origin": "肯尼亚", "region": "克里乔县", "processing": "水洗", "roastLevel": "", "flavorTags": ["小番茄", "李子", "山楂糕", "红茶"], "flavorNotes": "【官方描述】小番茄，李子，山楂糕，红茶\n【我的感受】酸", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "随缘，看品质", "createdAt": 1700000000001},
+  {"id": "18bcfe56802", "name": "西达摩", "roaster": "大小咖啡", "origin": "埃塞俄比亚", "region": "西达摩", "processing": "水洗", "roastLevel": "", "flavorTags": ["柑橘类水果", "莓果", "红茶"], "flavorNotes": "【官方描述】柑橘类水果，莓果，红茶\n【我的感受】特别香", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "随缘，看品质", "createdAt": 1700000000002},
+  {"id": "18bcfe56803", "name": "西达摩", "roaster": "火术咖啡", "origin": "西达摩", "region": "", "processing": "水洗", "roastLevel": "", "flavorTags": ["油桃", "苹果", "果汁"], "flavorNotes": "【官方描述】油桃，苹果，果汁感\n【我的感受】特别香", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "稳定发挥", "createdAt": 1700000000003},
+  {"id": "18bcfe56804", "name": "肯尼亚-小西梅", "roaster": "火术咖啡", "origin": "肯尼亚", "region": "", "processing": "", "roastLevel": "", "flavorTags": [], "flavorNotes": "【我的感受】酸\n酸，很浓的酸感，类似于番茄的酸", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "稳定发挥", "createdAt": 1700000000004},
+  {"id": "18bcfe56805", "name": "玛玛卡特庄园-蓝标瑰夏", "roaster": "火术咖啡", "origin": "巴拿马", "region": "波奎特", "processing": "水洗", "roastLevel": "", "flavorTags": ["花香", "葡萄", "橙子", "茉莉绿茶"], "flavorNotes": "【官方描述】花香、葡萄、橙子、茉莉绿茶感\n【我的感受】其实没尝出来区别\n哈哈感觉跟普通的瑰夏没有很大差别，但是价格是普通瑰夏的4倍，性价比非常不高", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "不好评价", "createdAt": 1700000000005},
+  {"id": "18bcfe56806", "name": "瑰夏", "roaster": "火术咖啡", "origin": "埃塞俄比亚", "region": "班其玛吉", "processing": "水洗", "roastLevel": "", "flavorTags": ["白花", "柑橘", "绿茶"], "flavorNotes": "【官方描述】白花、柑橘、绿茶\n【我的感受】只记得有苦味\n花香果香比较浓", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "稳定发挥", "createdAt": 1700000000006},
+  {"id": "18bcfe56807", "name": "DOORA冠军系列-雅典娜", "roaster": "ALO", "origin": "博纳镇", "region": "古特处理站", "processing": "水洗", "roastLevel": "", "flavorTags": ["葡萄柚", "黄杏", "茉莉绿茶"], "flavorNotes": "【官方描述】葡萄柚、黄杏、茉莉绿茶\n【我的感受】虽然喝的多，但不记得了\n葡萄和水果的酸味比较多", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "稳定发挥", "createdAt": 1700000000007},
+  {"id": "18bcfe56808", "name": "果丁丁G1", "roaster": "慢速咖啡", "origin": "埃塞俄比亚", "region": "耶加雪菲", "processing": "水洗", "roastLevel": "", "flavorTags": ["水蜜桃", "莓果", "白葡萄", "红茶"], "flavorNotes": "【官方描述】水蜜桃，莓果，白葡萄，红茶香气尾韵\n【我的感受】虽然喝的多，但不记得了\n没啥印象哈哈", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "稳定发挥", "createdAt": 1700000000008},
+  {"id": "18bcfe56809", "name": "希爪", "roaster": "慢速咖啡", "origin": "哥伦比亚", "region": "分界线庄园", "processing": "日晒", "roastLevel": "", "flavorTags": ["玫瑰花香", "荔枝", "草莓", "百香果", "热带水果", "复合果汁", "红酒"], "flavorNotes": "【官方描述】玫瑰花香，荔枝，草莓，百香果，热带水果，复合果汁，红酒\n【我的感受】没印象\n草莓酸感很重，轻微的香料味儿", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "", "createdAt": 1700000000009},
+  {"id": "18bcfe5680a", "name": "樱花瑰夏（瑰夏拼配）", "roaster": "Fisher", "origin": "巴拿马", "region": "埃塞俄比亚-中南美洲国家", "processing": "拼配", "roastLevel": "", "flavorTags": ["樱花", "巨峰葡萄", "草莓酱"], "flavorNotes": "【官方描述】樱花，巨峰葡萄，草莓酱\n【我的感受】不记得了", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "稳定发挥", "createdAt": 1700000000010},
+  {"id": "18bcfe5680b", "name": "果丁丁", "roaster": "AOKKA", "origin": "埃塞俄比亚", "region": "耶加雪菲", "processing": "水洗", "roastLevel": "", "flavorTags": ["绿茶", "柠檬", "甘蔗"], "flavorNotes": "【官方描述】绿茶，柠檬，甘蔗\n【我的感受】酸感明亮，带苦味", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "咖啡不错，杯子略坑", "createdAt": 1700000000011},
+  {"id": "18bcfe5680c", "name": "耶加雪菲G1-果丁丁", "roaster": "九帕", "origin": "埃塞俄比亚", "region": "耶加雪菲", "processing": "水洗", "roastLevel": "", "flavorTags": ["白色花香", "柠檬", "柑橘", "葡萄柚", "茶"], "flavorNotes": "【官方描述】白色花香，柠檬，柑橘，葡萄柚，茶感\n【我的感受】就喝了一次，没感觉", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "无法评价", "createdAt": 1700000000012},
+  {"id": "18bcfe5680d", "name": "ALO+AOKKA果丁丁-10+10配比", "roaster": "自研", "origin": "望京", "region": "", "processing": "拼配", "roastLevel": "", "flavorTags": ["葡萄柚", "黄杏", "茉莉绿茶", "绿茶", "柠檬", "甘蔗"], "flavorNotes": "【官方描述】葡萄柚、黄杏、茉莉绿茶，绿茶，柠檬，甘蔗\n【我的感受】味道平衡", "rating": 7, "price": null, "weight": null, "purchaseDate": "", "brewMethod": "", "wouldBuyAgain": "", "notes": "随缘", "createdAt": 1700000000013}
+];
+
+// ========== State ==========
+const PROCESSINGS = ['水洗', '日晒', '蜜处理', '厌氧', '厌氧日晒', '特殊处理', '湿刨法', '其他'];
+const ROAST_LEVELS = ['浅度', '中浅', '中度', '中深', '深度'];
+const THEMES = [
+  { id: 'warm', label: '暖棕原木', icon: '🟤' },
+  { id: 'dark', label: '暗夜质感', icon: '⚫' },
+  { id: 'playful', label: '活泼轻松', icon: '🟠' },
+  { id: 'nature', label: '自然草木', icon: '🟢' },
+];
+
+let state = {
+  beans: [],
+  trash: [],
+  search: '',
+  filterRoast: '',
+  filterBuy: '',
+  sort: 'custom',
+  currentTab: 'library',
+  editingId: null,
+};
+
+let nextId = Date.now();
+
+// ========== Theme ==========
+function loadTheme() {
+  return localStorage.getItem('cupping_theme') || 'warm';
+}
+function applyTheme(themeId) {
+  document.documentElement.setAttribute('data-theme', themeId);
+  localStorage.setItem('cupping_theme', themeId);
+  document.querySelectorAll('.theme-option').forEach(el => {
+    el.classList.toggle('active', el.dataset.theme === themeId);
+  });
+}
+
+// ========== Storage ==========
+function loadBeans() {
+  try {
+    const data = JSON.parse(localStorage.getItem('cupping_beans') || 'null');
+    const storedVersion = parseInt(localStorage.getItem('cupping_seed_version') || '0');
+
+    if (data && storedVersion >= SEED_VERSION) {
+      state.beans = data;
+    } else if (data) {
+      // Seed data updated — merge new flavorTags/flavorNotes into existing records
+      const seedMap = {};
+      SEED_BEANS.forEach(s => { seedMap[(s.name || '') + '|' + (s.roaster || '')] = s; });
+      data.forEach(b => {
+        const key = (b.name || '') + '|' + (b.roaster || '');
+        const seed = seedMap[key];
+        if (seed) {
+          if (seed.flavorTags && seed.flavorTags.length && (!b.flavorTags || !b.flavorTags.length)) {
+            b.flavorTags = [...seed.flavorTags];
+          }
+          if (seed.flavorNotes && !b.flavorNotes) {
+            b.flavorNotes = seed.flavorNotes;
+          }
+        }
+      });
+      state.beans = data;
+      localStorage.setItem('cupping_seed_version', String(SEED_VERSION));
+      saveBeans();
+      showToast('✅ 已更新风味标签');
+    } else {
+      // First launch — seed from spreadsheet, merge old records if any
+      const seed = SEED_BEANS.map(b => ({...b}));
+      const oldData = JSON.parse(localStorage.getItem('beanlog_beans') || '[]');
+      if (oldData.length) {
+        const seedKeys = new Set(seed.map(b => (b.name || '') + '|' + (b.roaster || '')));
+        const oldMerged = oldData.filter(b => !seedKeys.has((b.name || '') + '|' + (b.roaster || '')));
+        seed.push(...oldMerged);
+        localStorage.removeItem('beanlog_beans');
+      }
+      state.beans = seed;
+      localStorage.setItem('cupping_seed_version', String(SEED_VERSION));
+      saveBeans();
+    }
+  } catch { state.beans = []; }
+}
+function saveBeans() {
+  localStorage.setItem('cupping_beans', JSON.stringify(state.beans));
+}
+function loadTrash() {
+  try {
+    const data = JSON.parse(localStorage.getItem('cupping_trash') || '[]');
+    state.trash = data;
+  } catch { state.trash = []; }
+}
+function saveTrash() {
+  localStorage.setItem('cupping_trash', JSON.stringify(state.trash));
+}
+
+// ========== Utils ==========
+function genId() { return (nextId++).toString(36); }
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+}
+function showToast(msg, duration = 2000) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), duration);
+}
+function ratingClass(r) {
+  if (r >= 8.5) return 'high';
+  if (r >= 7) return 'good';
+  if (r >= 5) return 'ok';
+  return 'low';
+}
+function ratingIcon(r) {
+  if (r >= 9) return '⭐';
+  if (r >= 8) return '🌟';
+  if (r >= 7) return '👍';
+  if (r >= 5) return '🫤';
+  return '👎';
+}
+function escapeHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+// ========== Filter & Sort ==========
+function getFilteredBeans() {
+  let list = [...state.beans];
+  const s = state.search.trim().toLowerCase();
+
+  if (s) {
+    list = list.filter(b =>
+      b.name.toLowerCase().includes(s) ||
+      (b.roaster || '').toLowerCase().includes(s) ||
+      (b.origin || '').toLowerCase().includes(s) ||
+      (b.region || '').toLowerCase().includes(s) ||
+      (b.flavorNotes || '').toLowerCase().includes(s) ||
+      ((b.flavorTags || []).some(t => t.toLowerCase().includes(s)))
+    );
+  }
+
+  if (state.filterRoast) {
+    list = list.filter(b => b.roastLevel === state.filterRoast);
+  }
+  if (state.filterBuy === 'yes') {
+    list = list.filter(b => b.wouldBuyAgain === 'yes');
+  }
+
+  switch (state.sort) {
+    case 'newest': list.sort((a, b) => (b.createdAt||0) - (a.createdAt||0)); break;
+    case 'oldest': list.sort((a, b) => (a.createdAt||0) - (b.createdAt||0)); break;
+    case 'rating-desc': list.sort((a, b) => (b.rating||0) - (a.rating||0)); break;
+    case 'rating-asc': list.sort((a, b) => (a.rating||0) - (b.rating||0)); break;
+    case 'price-desc': list.sort((a, b) => (b.price||0) - (a.price||0)); break;
+    case 'price-asc': list.sort((a, b) => (a.price||0) - (b.price||0)); break;
+  }
+  return list;
+}
+
+// ========== Views ==========
+function renderLibrary() {
+  const grid = document.getElementById('beanGrid');
+  const list = getFilteredBeans();
+
+  if (!list.length) {
+    const hasBeans = state.beans.length > 0;
+    grid.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">${hasBeans ? '🔍' : '☕'}</div>
+      <h3>${hasBeans ? '没有找到匹配的豆子' : '还没有记录过咖啡豆'}</h3>
+      <p>${hasBeans ? '试试调整筛选条件或搜索关键词' : '点右上角「记录」开始建立你的咖啡豆库，以后买豆子再也不迷茫'}</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(b => {
+    const rc = ratingClass(b.rating);
+    const roastTagClass = b.roastLevel === '浅度' || b.roastLevel === '中浅' ? 'roast-l'
+      : b.roastLevel === '中度' ? 'roast-m'
+      : b.roastLevel === '中深' || b.roastLevel === '深度' ? 'roast-d' : '';
+
+    return `<div class="bean-card" draggable="true" data-id="${b.id}">
+      <div class="card-actions">
+        <button class="card-action-btn card-edit" title="编辑">✎</button>
+        <button class="card-action-btn danger card-delete" title="删除">🗑</button>
+      </div>
+      <div class="card-top">
+        <div class="card-name">${escapeHtml(b.name)}</div>
+        <div class="card-rating ${rc}">${b.rating}</div>
+      </div>
+      <div class="card-roaster">${escapeHtml(b.roaster || '')}${b.origin ? ' · ' + escapeHtml(b.origin) : ''}</div>
+      <div class="card-tags">
+        ${b.roastLevel ? `<span class="card-tag ${roastTagClass}">${escapeHtml(b.roastLevel)}</span>` : ''}
+        ${b.processing ? `<span class="card-tag">${escapeHtml(b.processing)}</span>` : ''}
+        ${b.wouldBuyAgain === 'yes' ? `<span class="card-tag buy">🔄 会回购</span>` : b.wouldBuyAgain === 'maybe' ? `<span class="card-tag maybe">🤔 还行</span>` : b.wouldBuyAgain === 'no' ? `<span class="card-tag no">❌ 不回购</span>` : ''}
+      </div>
+      ${b.flavorTags && b.flavorTags.length ? `<div class="card-flavors">${b.flavorTags.slice(0, 4).map(t => `<span class="card-flavor">${escapeHtml(t)}</span>`).join('')}${b.flavorTags.length > 4 ? `<span class="card-flavor">+${b.flavorTags.length-4}</span>` : ''}</div>` : ''}
+      ${b.notes ? `<div class="card-notes">${escapeHtml(b.notes.length > 40 ? b.notes.substring(0,40)+'…' : b.notes)}</div>` : ''}
+      <div class="card-meta">
+        <span>${b.purchaseDate ? formatDate(b.purchaseDate) : ''}</span>
+        ${b.price ? `<span>¥${b.price}${b.weight ? '/'+b.weight+'g' : ''}</span>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats() {
+  const view = document.getElementById('statsView');
+  const beans = state.beans;
+
+  if (!beans.length) {
+    view.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">📊</div>
+      <h3>还没有数据</h3>
+      <p>记录一些咖啡豆后，这里会展示你的咖啡旅程统计</p>
+    </div>`;
+    return;
+  }
+
+  const total = beans.length;
+  const avgRating = (beans.reduce((s, b) => s + (b.rating || 0), 0) / total).toFixed(1);
+  const buyAgain = beans.filter(b => b.wouldBuyAgain === 'yes').length;
+  // Per-100g average: for beans with both price and weight, normalize to 100g
+  const weightedPrices = beans.filter(b => b.price && b.weight).map(b => b.price / b.weight * 100);
+  const avgPrice = weightedPrices.length > 1
+    ? Math.round(weightedPrices.reduce((s, v) => s + v, 0) / weightedPrices.length) + '元/100g'
+    : weightedPrices.length === 1
+    ? Math.round(weightedPrices[0]) + '元/100g'
+    : '—';
+
+  const ratingDist = { '9-10': 0, '8-8.9': 0, '7-7.9': 0, '5-6.9': 0, '1-4.9': 0 };
+  beans.forEach(b => {
+    const r = b.rating || 0;
+    if (r >= 9) ratingDist['9-10']++;
+    else if (r >= 8) ratingDist['8-8.9']++;
+    else if (r >= 7) ratingDist['7-7.9']++;
+    else if (r >= 5) ratingDist['5-6.9']++;
+    else ratingDist['1-4.9']++;
+  });
+
+  const roasterMap = {};
+  beans.forEach(b => {
+    const r = b.roaster || '未知';
+    if (!roasterMap[r]) roasterMap[r] = { count: 0, totalRating: 0, beans: [] };
+    roasterMap[r].count++;
+    roasterMap[r].totalRating += b.rating || 0;
+    roasterMap[r].beans.push(b);
+  });
+  const topRoasters = Object.entries(roasterMap)
+    .map(([k, v]) => ({ name: k, count: v.count, avg: (v.totalRating / v.count).toFixed(1) }))
+    .sort((a, b) => b.count - a.count).slice(0, 8);
+
+  const originMap = {};
+  beans.forEach(b => {
+    const o = b.origin || '未知';
+    if (!originMap[o]) originMap[o] = 0;
+    originMap[o]++;
+  });
+  const topOrigins = Object.entries(originMap)
+    .map(([k, v]) => ({ name: k, count: v }))
+    .sort((a, b) => b.count - a.count).slice(0, 8);
+
+  const procMap = {};
+  beans.forEach(b => {
+    const p = b.processing || '未知';
+    if (!procMap[p]) procMap[p] = 0;
+    procMap[p]++;
+  });
+  const procList = Object.entries(procMap)
+    .map(([k, v]) => ({ name: k, count: v }))
+    .sort((a, b) => b.count - a.count);
+
+  const roastMap = {};
+  beans.forEach(b => {
+    const r = b.roastLevel || '未知';
+    if (!roastMap[r]) roastMap[r] = 0;
+    roastMap[r]++;
+  });
+  const roastList = Object.entries(roastMap)
+    .map(([k, v]) => ({ name: k, count: v }))
+    .sort((a, b) => b.count - a.count);
+
+  const maxRatingCount = Math.max(...Object.values(ratingDist), 1);
+  const ratingColors = { '9-10': 'rate-4', '8-8.9': 'rate-3', '7-7.9': 'rate-2', '5-6.9': 'rate-1', '1-4.9': 'rate-1' };
+  const maxRoasterCount = Math.max(...topRoasters.map(r => r.count), 1);
+
+  view.innerHTML = `
+    <div class="stat-cards">
+      <div class="stat-card"><div class="stat-number">${total}</div><div class="stat-label">总豆数</div></div>
+      <div class="stat-card"><div class="stat-number">${avgRating}</div><div class="stat-label">平均评分</div></div>
+      <div class="stat-card"><div class="stat-number">${buyAgain}</div><div class="stat-label">会回购</div></div>
+      <div class="stat-card"><div class="stat-number">${avgPrice === '—' ? '—' : avgPrice}</div><div class="stat-label">均价（元/100g）</div></div>
+    </div>
+    <div class="stat-section">
+      <h3>评分分布</h3>
+      <div class="stat-chart">
+        ${Object.entries(ratingDist).map(([k, v]) => `
+          <div class="chart-bar-row">
+            <div class="chart-bar-label">${k}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill ${ratingColors[k]}" style="width:${v/maxRatingCount*100}%"></div></div>
+            <div class="chart-bar-count">${v}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="stat-section">
+      <h3>烘焙商 Top</h3>
+      <div class="stat-chart">
+        ${topRoasters.map(r => `
+          <div class="chart-bar-row">
+            <div class="chart-bar-label">${escapeHtml(r.name)}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${r.count/maxRoasterCount*100}%"></div></div>
+            <div class="chart-bar-count">${r.count}支 · ${r.avg}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="stat-section">
+      <h3>产地 Top</h3>
+      <div class="stat-chart">
+        ${topOrigins.map(o => {
+          const max = topOrigins[0].count;
+          return `<div class="chart-bar-row">
+            <div class="chart-bar-label">${escapeHtml(o.name)}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${o.count/max*100}%"></div></div>
+            <div class="chart-bar-count">${o.count}支</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="stat-section">
+      <h3>处理法</h3>
+      <div class="stat-chart">
+        ${procList.map(p => {
+          const max = procList[0]?.count || 1;
+          return `<div class="chart-bar-row">
+            <div class="chart-bar-label">${escapeHtml(p.name)}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${p.count/max*100}%"></div></div>
+            <div class="chart-bar-count">${p.count}支</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="stat-section">
+      <h3>烘焙度</h3>
+      <div class="stat-chart">
+        ${roastList.map(r => {
+          const max = roastList[0]?.count || 1;
+          return `<div class="chart-bar-row">
+            <div class="chart-bar-label">${escapeHtml(r.name)}</div>
+            <div class="chart-bar-track"><div class="chart-bar-fill" style="width:${r.count/max*100}%"></div></div>
+            <div class="chart-bar-count">${r.count}支</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  document.getElementById('totalCount').textContent = state.beans.length;
+  document.getElementById('trashCount').textContent = state.trash.length;
+
+  const grid = document.getElementById('beanGrid');
+  const stats = document.getElementById('statsView');
+  const trash = document.getElementById('trashView');
+
+  grid.classList.add('hidden');
+  stats.classList.add('hidden');
+  trash.classList.add('hidden');
+  document.getElementById('filterBar').classList.toggle('hidden', state.currentTab !== 'library');
+
+  if (state.currentTab === 'library') {
+    grid.classList.remove('hidden');
+    renderLibrary();
+  } else if (state.currentTab === 'stats') {
+    stats.classList.remove('hidden');
+    renderStats();
+  } else if (state.currentTab === 'trash') {
+    trash.classList.remove('hidden');
+    renderTrash();
+  }
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === state.currentTab);
+  });
+}
+
+// ========== Trash ==========
+function renderTrash() {
+  const view = document.getElementById('trashView');
+
+  if (!state.trash.length) {
+    view.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">🗑️</div>
+      <h3>回收站是空的</h3>
+      <p>删除的豆子会暂存在这里，随时可以恢复</p>
+    </div>`;
+    return;
+  }
+
+  view.innerHTML = `<div style="max-width:800px;margin:0 auto;padding:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <div style="font-size:15px;color:var(--text-secondary)">共 ${state.trash.length} 支被删除的豆子</div>
+      <button class="btn btn-danger" id="emptyTrashBtn" style="font-size:13px">🗑️ 清空回收站</button>
+    </div>
+    ${state.trash.map(b => {
+      return `<div class="bean-card" style="cursor:default">
+        <div class="card-top">
+          <div class="card-name">${escapeHtml(b.name)}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${b.deletedAt ? formatDate(b.deletedAt) : '刚刚'} 删除</div>
+        </div>
+        <div class="card-roaster">${escapeHtml(b.roaster || '')}${b.origin ? ' · ' + escapeHtml(b.origin) : ''}</div>
+        <div class="card-tags">
+          ${b.processing ? `<span class="card-tag">${escapeHtml(b.processing)}</span>` : ''}
+          ${b.roastLevel ? `<span class="card-tag">${escapeHtml(b.roastLevel)}</span>` : ''}
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn btn-primary restore-btn" data-id="${b.id}" style="height:32px;padding:0 14px;font-size:13px">↩ 恢复</button>
+          <button class="btn btn-danger delete-perm-btn" data-id="${b.id}" style="height:32px;padding:0 14px;font-size:13px">✕ 永久删除</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+
+  view.querySelector('#emptyTrashBtn').addEventListener('click', () => {
+    if (confirm('确定清空回收站吗？所有豆子将被永久删除，无法恢复。')) {
+      state.trash = [];
+      saveTrash();
+      renderAll();
+      showToast('回收站已清空');
+    }
+  });
+
+  view.querySelectorAll('.restore-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const idx = state.trash.findIndex(b => b.id === id);
+      if (idx === -1) return;
+      const [restored] = state.trash.splice(idx, 1);
+      delete restored.deletedAt;
+      state.beans.unshift(restored);
+      saveTrash();
+      saveBeans();
+      renderAll();
+      showToast('✅ 已恢复「' + restored.name + '」');
+    });
+  });
+
+  view.querySelectorAll('.delete-perm-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      const bean = state.trash.find(b => b.id === id);
+      if (!bean) return;
+      if (confirm('确定永久删除「' + bean.name + '」吗？此操作不可撤销。')) {
+        state.trash = state.trash.filter(b => b.id !== id);
+        saveTrash();
+        renderAll();
+        showToast('已永久删除');
+      }
+    });
+  });
+}
+
+// ========== Modal ==========
+function openModal(html) {
+  const container = document.getElementById('modalContainer');
+  container.innerHTML = `<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">${html}</div>
+  </div>`;
+  container.querySelector('#modalOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  const handler = e => { if (e.key === 'Escape') { closeModal(); window.removeEventListener('keydown', handler); } };
+  window.addEventListener('keydown', handler);
+}
+function closeModal() {
+  document.getElementById('modalContainer').innerHTML = '';
+}
+
+// ========== Form ==========
+function getRoasterSuggestions() {
+  const roasters = [...new Set(state.beans.map(b => b.roaster).filter(Boolean))].sort();
+  return roasters;
+}
+function getOriginSuggestions() {
+  const origins = [...new Set(state.beans.map(b => b.origin).filter(Boolean))].sort();
+  return origins;
+}
+function getAllUsedTags() {
+  const tags = new Set();
+  state.beans.forEach(b => (b.flavorTags || []).forEach(t => tags.add(t)));
+  return [...tags].sort();
+}
+
+function openAddModal(editId) {
+  const bean = editId ? state.beans.find(b => b.id === editId) : null;
+  const isEdit = !!bean;
+  const title = isEdit ? '编辑咖啡豆' : '记录新咖啡豆';
+
+  const rSuggestions = getRoasterSuggestions();
+  const oSuggestions = getOriginSuggestions();
+  const rDatalist = rSuggestions.map(r => `<option value="${escapeHtml(r)}">`).join('');
+  const oDatalist = oSuggestions.map(o => `<option value="${escapeHtml(o)}">`).join('');
+
+  const defaults = {
+    name: bean?.name || '',
+    roaster: bean?.roaster || '',
+    origin: bean?.origin || '',
+    region: bean?.region || '',
+    processing: bean?.processing || '水洗',
+    roastLevel: bean?.roastLevel || '浅度',
+    flavorTags: bean?.flavorTags || [],
+    flavorNotes: bean?.flavorNotes || '',
+    rating: bean?.rating ?? '',
+    price: bean?.price ?? '',
+    weight: bean?.weight ?? '',
+    purchaseDate: bean?.purchaseDate || '',
+    brewMethod: bean?.brewMethod || '',
+    wouldBuyAgain: bean?.wouldBuyAgain || '',
+    notes: bean?.notes || '',
+  };
+
+  const savedTagsHtml = (defaults.flavorTags || []).map(t =>
+    `<span class="form-tag selected" data-tag="${escapeHtml(t)}">${escapeHtml(t)}<button type="button" class="tag-remove hidden" data-tag="${escapeHtml(t)}">✕</button></span>`
+  ).join('');
+
+  const buyOptions = [
+    { value: 'yes', label: '✅ 会回购' },
+    { value: 'maybe', label: '🤔 还行' },
+    { value: 'no', label: '❌ 不回购' },
+  ];
+  const buyHtml = buyOptions.map(o =>
+    `<button type="button" class="form-buy-opt ${defaults.wouldBuyAgain === o.value ? 'selected-' + o.value : ''}" data-value="${o.value}">${o.label}</button>`
+  ).join('');
+
+  openModal(`<div class="modal-header">
+    <div class="modal-title">${title}</div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <form id="beanForm" onsubmit="return false;">
+      <div class="form-group">
+        <label class="form-label">豆子名称 <span class="required">*</span></label>
+        <input class="form-input" name="name" value="${escapeHtml(defaults.name)}" placeholder="例：果丁丁、花魁、瑰夏…" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">烘焙商</label>
+          <input class="form-input" name="roaster" value="${escapeHtml(defaults.roaster)}" placeholder="烘焙商名称" list="roasterList">
+          <datalist id="roasterList">${rDatalist}</datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label">评分 <span class="required">*</span></label>
+          <input class="form-input" name="rating" type="number" step="0.5" min="1" max="10" value="${defaults.rating}" placeholder="1-10">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">产地国家</label>
+          <input class="form-input" name="origin" value="${escapeHtml(defaults.origin)}" placeholder="例：埃塞俄比亚" list="originList">
+          <datalist id="originList">${oDatalist}</datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label">产区</label>
+          <input class="form-input" name="region" value="${escapeHtml(defaults.region)}" placeholder="例：耶加雪菲 果丁丁">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">处理法</label>
+          <select class="form-select" name="processing">
+            ${PROCESSINGS.map(p => `<option value="${p}" ${defaults.processing === p ? 'selected' : ''}>${p}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">烘焙度</label>
+          <select class="form-select" name="roastLevel">
+            ${ROAST_LEVELS.map(r => `<option value="${r}" ${defaults.roastLevel === r ? 'selected' : ''}>${r}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">价格（元）</label>
+          <input class="form-input" name="price" type="number" min="0" value="${defaults.price}" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">重量（g）</label>
+          <input class="form-input" name="weight" type="number" min="0" value="${defaults.weight}" placeholder="例：150">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">购买日期</label>
+          <input class="form-input" name="purchaseDate" type="date" value="${defaults.purchaseDate}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">冲煮方式</label>
+          <select class="form-select" name="brewMethod">
+            <option value="">选择冲煮方式</option>
+            <option value="V60" ${defaults.brewMethod === 'V60' ? 'selected' : ''}>V60</option>
+            <option value="Chemex" ${defaults.brewMethod === 'Chemex' ? 'selected' : ''}>Chemex</option>
+            <option value="爱乐压" ${defaults.brewMethod === '爱乐压' ? 'selected' : ''}>爱乐压</option>
+            <option value="法压壶" ${defaults.brewMethod === '法压壶' ? 'selected' : ''}>法压壶</option>
+            <option value="聪明杯" ${defaults.brewMethod === '聪明杯' ? 'selected' : ''}>聪明杯</option>
+            <option value="冷萃" ${defaults.brewMethod === '冷萃' ? 'selected' : ''}>冷萃</option>
+            <option value="意式机" ${defaults.brewMethod === '意式机' ? 'selected' : ''}>意式机</option>
+            <option value="摩卡壶" ${defaults.brewMethod === '摩卡壶' ? 'selected' : ''}>摩卡壶</option>
+            <option value="其他" ${defaults.brewMethod === '其他' ? 'selected' : ''}>其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <label class="form-label" style="margin-bottom:0">风味标签</label>
+          <button type="button" class="tag-mgr-btn" id="tagMgrBtn">✎ 管理</button>
+        </div>
+        <div class="form-tag-group" id="flavorTagGroup">
+          ${savedTagsHtml}
+          <div style="position:relative;flex:1;min-width:120px">
+            <input class="form-tag-input" id="flavorTagInput" placeholder="输入标签搜索或新建…">
+            <div class="tag-suggestions hidden" id="tagSuggestions"></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">风味描述</label>
+        <textarea class="form-textarea" name="flavorNotes" placeholder="口感、酸质、余韵等详细描述…">${escapeHtml(defaults.flavorNotes)}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">是否回购</label>
+        <div class="form-buy-group">${buyHtml}</div>
+        <input type="hidden" name="wouldBuyAgain" value="${defaults.wouldBuyAgain || ''}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">个人备注</label>
+        <textarea class="form-textarea" name="notes" placeholder="冲煮参数、感受、搭配建议…">${escapeHtml(defaults.notes)}</textarea>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+    ${isEdit ? `<button class="btn btn-danger" id="deleteFromEditBtn">删除</button>` : ''}
+    <button class="btn btn-primary" id="saveBtn">${isEdit ? '保存修改' : '记录豆子'}</button>
+  </div>`);
+
+  // Tag manager toggle & delegation
+  let tagEditMode = false;
+  const tagGroup = document.getElementById('flavorTagGroup');
+  tagGroup.addEventListener('click', e => {
+    const btn = e.target.closest('.tag-remove');
+    if (btn) {
+      e.stopPropagation();
+      const tag = btn.closest('.form-tag');
+      if (tag) tag.remove();
+    }
+  });
+  const mgrBtn = document.getElementById('tagMgrBtn');
+  mgrBtn.addEventListener('click', () => {
+    tagEditMode = !tagEditMode;
+    mgrBtn.textContent = tagEditMode ? '✓ 完成' : '✎ 管理';
+    document.querySelectorAll('#flavorTagGroup .tag-remove').forEach(el => {
+      el.classList.toggle('hidden', !tagEditMode);
+    });
+  });
+
+  // Tag autocomplete
+  const tagInput = document.getElementById('flavorTagInput');
+  const tagSuggestions = document.getElementById('tagSuggestions');
+  const allUsedTags = getAllUsedTags();
+
+  tagInput.addEventListener('input', () => {
+    const val = tagInput.value.trim().toLowerCase();
+    if (!val) { tagSuggestions.classList.add('hidden'); return; }
+    const existing = [...document.querySelectorAll('#flavorTagGroup .form-tag')].map(el => el.dataset.tag);
+    const matches = allUsedTags.filter(t => t.toLowerCase().includes(val) && !existing.includes(t));
+    if (matches.length) {
+      tagSuggestions.innerHTML = matches.map(t => `<div class="tag-suggestion" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</div>`).join('');
+      tagSuggestions.classList.remove('hidden');
+    } else {
+      tagSuggestions.classList.add('hidden');
+    }
+  });
+
+  tagSuggestions.addEventListener('click', e => {
+    const item = e.target.closest('.tag-suggestion');
+    if (item) { addFlavorTag(item.dataset.tag); tagInput.value = ''; tagSuggestions.classList.add('hidden'); tagInput.focus(); }
+  });
+
+  tagInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const val = tagInput.value.trim();
+      if (val) { addFlavorTag(val); tagInput.value = ''; tagSuggestions.classList.add('hidden'); }
+    }
+    if (e.key === 'Escape') tagSuggestions.classList.add('hidden');
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#flavorTagGroup')) tagSuggestions.classList.add('hidden');
+  });
+
+  function addFlavorTag(val) {
+    if (!val) return;
+    if (document.querySelector(`#flavorTagGroup .form-tag[data-tag="${escapeHtml(val)}"]`)) return;
+    const group = document.getElementById('flavorTagGroup');
+    const wrapper = tagInput.closest('[style*="position:relative"]');
+    const span = document.createElement('span');
+    span.className = 'form-tag selected';
+    span.dataset.tag = val;
+    span.appendChild(document.createTextNode(val));
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'tag-remove' + (tagEditMode ? '' : ' hidden');
+    removeBtn.textContent = '✕';
+    span.appendChild(removeBtn);
+    group.insertBefore(span, wrapper);
+  }
+
+  document.querySelectorAll('.form-buy-opt').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.form-buy-opt').forEach(b => b.className = 'form-buy-opt');
+      el.className = 'form-buy-opt selected-' + el.dataset.value;
+      document.querySelector('[name="wouldBuyAgain"]').value = el.dataset.value;
+    });
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    const form = document.getElementById('beanForm');
+    const fd = new FormData(form);
+    const selectedTags = [...document.querySelectorAll('#flavorTagGroup .form-tag')].map(el => el.dataset.tag);
+    const rating = parseFloat(fd.get('rating'));
+
+    if (!fd.get('name').trim()) {
+      showToast('请填写豆子名称');
+      return;
+    }
+    if (isNaN(rating) || rating < 1 || rating > 10) {
+      showToast('请填写评分（1-10）');
+      return;
+    }
+
+    const data = {
+      name: fd.get('name').trim(),
+      roaster: fd.get('roaster').trim(),
+      origin: fd.get('origin').trim(),
+      region: fd.get('region').trim(),
+      processing: fd.get('processing'),
+      roastLevel: fd.get('roastLevel'),
+      flavorTags: selectedTags,
+      flavorNotes: fd.get('flavorNotes').trim(),
+      rating,
+      price: fd.get('price') ? parseFloat(fd.get('price')) : null,
+      weight: fd.get('weight') ? parseFloat(fd.get('weight')) : null,
+      purchaseDate: fd.get('purchaseDate'),
+      brewMethod: fd.get('brewMethod'),
+      wouldBuyAgain: fd.get('wouldBuyAgain') || '',
+      notes: fd.get('notes').trim(),
+    };
+
+    if (isEdit) {
+      Object.assign(bean, data);
+      saveBeans();
+      renderAll();
+      closeModal();
+      showToast('已更新');
+    } else {
+      data.id = genId();
+      data.createdAt = Date.now();
+      state.beans.unshift(data);
+      saveBeans();
+      renderAll();
+      closeModal();
+      showToast('✅ 已记录「' + data.name + '」');
+    }
+  });
+
+  const delBtn = document.getElementById('deleteFromEditBtn');
+  if (delBtn) {
+    delBtn.addEventListener('click', () => {
+      if (confirm('确定删除「' + bean.name + '」的记录吗？可在回收站找回')) {
+        state.beans = state.beans.filter(b => b.id !== editId);
+        state.trash.unshift({...bean, deletedAt: Date.now()});
+        saveBeans();
+        saveTrash();
+        renderAll();
+        closeModal();
+        showToast('已移入回收站');
+      }
+    });
+  }
+
+  setTimeout(() => {
+    const nameInput = document.querySelector('[name="name"]');
+    if (nameInput) nameInput.focus();
+  }, 100);
+}
+
+// ========== Detail Modal ==========
+function openDetailModal(id) {
+  const bean = state.beans.find(b => b.id === id);
+  if (!bean) return;
+
+  const rc = ratingClass(bean.rating);
+  const buyLabels = { yes: '🔄 会回购', maybe: '🤔 还行', no: '❌ 不回购' };
+
+  openModal(`<div class="modal-header">
+    <div class="modal-title">豆子详情</div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="detail-header">
+      <div>
+        <div class="detail-name">${escapeHtml(bean.name)}</div>
+        <div class="detail-roaster">${escapeHtml(bean.roaster || '')}${bean.origin ? ' · ' + escapeHtml(bean.origin) : ''}</div>
+      </div>
+      <div class="detail-rating ${rc}">${bean.rating} ${ratingIcon(bean.rating)}</div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-row">
+        ${bean.roastLevel ? `<div class="detail-item"><span class="label">烘焙度</span><span class="value">${escapeHtml(bean.roastLevel)}</span></div>` : ''}
+        ${bean.processing ? `<div class="detail-item"><span class="label">处理法</span><span class="value">${escapeHtml(bean.processing)}</span></div>` : ''}
+        ${bean.region ? `<div class="detail-item"><span class="label">产区</span><span class="value">${escapeHtml(bean.region)}</span></div>` : ''}
+      </div>
+      <div class="detail-row" style="margin-top:4px">
+        ${bean.price ? `<div class="detail-item"><span class="label">价格</span><span class="value">¥${bean.price}${bean.weight ? '/' + bean.weight + 'g' : ''}</span></div>` : ''}
+        ${bean.purchaseDate ? `<div class="detail-item"><span class="label">购买</span><span class="value">${formatDate(bean.purchaseDate)}</span></div>` : ''}
+        ${bean.brewMethod ? `<div class="detail-item"><span class="label">冲煮</span><span class="value">${escapeHtml(bean.brewMethod)}</span></div>` : ''}
+      </div>
+    </div>
+
+    ${bean.flavorTags && bean.flavorTags.length ? `<div class="detail-section">
+      <h4>风味标签</h4>
+      <div class="detail-tags">${bean.flavorTags.map(t => `<span class="detail-tag">${escapeHtml(t)}</span>`).join('')}</div>
+    </div>` : ''}
+
+    ${bean.flavorNotes ? `<div class="detail-section">
+      <h4>风味描述</h4>
+      <div class="detail-flavor-text">${escapeHtml(bean.flavorNotes)}</div>
+    </div>` : ''}
+
+    ${bean.notes ? `<div class="detail-section">
+      <h4>备注</h4>
+      <div class="detail-notes">${escapeHtml(bean.notes)}</div>
+    </div>` : ''}
+
+    ${bean.wouldBuyAgain ? `<div class="detail-section">
+      <span class="detail-buy-badge ${bean.wouldBuyAgain}">${buyLabels[bean.wouldBuyAgain] || ''}</span>
+    </div>` : ''}
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="closeModal()">关闭</button>
+    <button class="btn btn-primary" id="detailEditBtn">编辑</button>
+  </div>`);
+
+  document.getElementById('detailEditBtn').addEventListener('click', () => {
+    closeModal();
+    setTimeout(() => openAddModal(id), 100);
+  });
+}
+
+// ========== Events ==========
+function setupEvents() {
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(el => {
+    el.addEventListener('click', () => {
+      state.currentTab = el.dataset.tab;
+      document.getElementById('filterBar').classList.toggle('hidden', state.currentTab !== 'library');
+      renderAll();
+    });
+  });
+
+  // Search
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    state.search = searchInput.value;
+    document.getElementById('searchClear').classList.toggle('hidden', !state.search);
+    if (state.currentTab === 'library') renderLibrary();
+  });
+  document.getElementById('searchClear').addEventListener('click', () => {
+    searchInput.value = '';
+    state.search = '';
+    document.getElementById('searchClear').classList.add('hidden');
+    if (state.currentTab === 'library') renderLibrary();
+    searchInput.focus();
+  });
+
+  // Filter pills
+  document.querySelectorAll('.filter-pill').forEach(el => {
+    el.addEventListener('click', () => {
+      const filter = el.dataset.filter;
+      const value = el.dataset.value;
+
+      if (filter === 'roast') {
+        state.filterRoast = value;
+        document.querySelectorAll('.filter-pill[data-filter="roast"]').forEach(p => p.classList.toggle('active', p.dataset.value === value));
+      } else if (filter === 'buy') {
+        state.filterBuy = value;
+        document.querySelectorAll('.filter-pill[data-filter="buy"]').forEach(p => p.classList.toggle('active', p.dataset.value === value));
+        document.querySelectorAll('.filter-pill[data-filter="buy"]').forEach(p => p.classList.toggle('active-buy', p.dataset.value === value));
+      }
+      renderLibrary();
+    });
+  });
+
+  // Sort
+  document.getElementById('sortSelect').addEventListener('change', e => {
+    state.sort = e.target.value;
+    renderLibrary();
+  });
+
+  // Theme switcher
+  const themeBtn = document.getElementById('themeBtn');
+  const themePopover = document.getElementById('themePopover');
+  themeBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    themePopover.classList.toggle('open');
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#themePopover') && !e.target.closest('#themeBtn')) {
+      themePopover.classList.remove('open');
+    }
+  });
+  document.querySelectorAll('.theme-option').forEach(el => {
+    el.addEventListener('click', () => {
+      applyTheme(el.dataset.theme);
+      themePopover.classList.remove('open');
+    });
+  });
+
+  // Add button
+  document.getElementById('addBtn').addEventListener('click', () => openAddModal());
+  document.getElementById('statsBtn').addEventListener('click', () => {
+    state.currentTab = 'stats';
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'stats'));
+    document.getElementById('filterBar').classList.add('hidden');
+    renderAll();
+  });
+
+  // Backup / Restore
+  const backupBtn = document.getElementById('backupBtn');
+  const backupPopover = document.getElementById('backupPopover');
+  backupBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    backupPopover.classList.toggle('open');
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#backupPopover') && !e.target.closest('#backupBtn')) {
+      backupPopover.classList.remove('open');
+    }
+  });
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    backupPopover.classList.remove('open');
+    const data = { beans: state.beans, trash: state.trash, version: SEED_VERSION, exportedAt: new Date().toISOString() };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cupping-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('✅ 备份已下载');
+  });
+  document.getElementById('importBtn').addEventListener('click', () => {
+    backupPopover.classList.remove('open');
+    document.getElementById('importFile').click();
+  });
+  document.getElementById('importFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!data.beans || !Array.isArray(data.beans)) {
+          showToast('❌ 无效的备份文件');
+          return;
+        }
+        const count = data.beans.length;
+        state.beans = data.beans;
+        state.trash = data.trash || [];
+        if (data.version) localStorage.setItem('cupping_seed_version', String(data.version));
+        saveBeans();
+        saveTrash();
+        renderAll();
+        showToast(`✅ 已恢复 ${count} 条记录`);
+      } catch {
+        showToast('❌ 备份文件解析失败');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  // Card clicks — includes drag-and-drop
+  let dragSrcId = null;
+  document.getElementById('beanGrid').addEventListener('click', e => {
+    const card = e.target.closest('.bean-card');
+    if (!card) return;
+
+    if (e.target.closest('.card-edit')) {
+      e.stopPropagation();
+      openAddModal(card.dataset.id);
+      return;
+    }
+    if (e.target.closest('.card-delete')) {
+      e.stopPropagation();
+      const bean = state.beans.find(b => b.id === card.dataset.id);
+      if (bean && confirm('确定删除「' + bean.name + '」的记录吗？可在回收站找回')) {
+        state.beans = state.beans.filter(b => b.id !== card.dataset.id);
+        state.trash.unshift({...bean, deletedAt: Date.now()});
+        saveBeans();
+        saveTrash();
+        renderAll();
+        showToast('已移入回收站');
+      }
+      return;
+    }
+
+    openDetailModal(card.dataset.id);
+  });
+
+  // Drag-and-drop reorder
+  document.getElementById('beanGrid').addEventListener('dragstart', e => {
+    const card = e.target.closest('.bean-card');
+    if (!card) return;
+    dragSrcId = card.dataset.id;
+    if (state.sort !== 'custom') {
+      state.sort = 'custom';
+      document.getElementById('sortSelect').value = 'custom';
+      showToast('已切换到自定义排序');
+    }
+    card.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', card.dataset.id);
+  });
+  document.getElementById('beanGrid').addEventListener('dragend', e => {
+    document.querySelectorAll('.bean-card').forEach(c => {
+      c.classList.remove('dragging', 'drag-over');
+    });
+  });
+  document.getElementById('beanGrid').addEventListener('dragover', e => {
+    e.preventDefault();
+    const card = e.target.closest('.bean-card');
+    if (!card || card.dataset.id === dragSrcId) return;
+    document.querySelectorAll('.bean-card').forEach(c => c.classList.remove('drag-over'));
+    card.classList.add('drag-over');
+  });
+  document.getElementById('beanGrid').addEventListener('drop', e => {
+    e.preventDefault();
+    document.querySelectorAll('.bean-card').forEach(c => c.classList.remove('drag-over'));
+    const targetCard = e.target.closest('.bean-card');
+    if (!targetCard || !dragSrcId || targetCard.dataset.id === dragSrcId) return;
+    const srcIdx = state.beans.findIndex(b => b.id === dragSrcId);
+    const tgtIdx = state.beans.findIndex(b => b.id === targetCard.dataset.id);
+    if (srcIdx === -1 || tgtIdx === -1) return;
+    const [moved] = state.beans.splice(srcIdx, 1);
+    const newIdx = state.beans.findIndex(b => b.id === targetCard.dataset.id);
+    state.beans.splice(newIdx, 0, moved);
+    saveBeans();
+    renderLibrary();
+  });
+}
+
+// ========== Init ==========
+applyTheme(loadTheme());
+loadBeans();
+loadTrash();
+
+document.querySelector('.filter-pill[data-filter="roast"][data-value=""]').classList.add('active');
+document.querySelector('.filter-pill[data-filter="buy"][data-value=""]').classList.add('active');
+
+setupEvents();
+renderAll();
+</script>
+</body>
+</html>
